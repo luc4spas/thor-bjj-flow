@@ -30,11 +30,13 @@ export type Database = {
           graus: number
           id: string
           id_responsavel: string | null
+          matricula: number
           nome: string
           observacoes: string | null
           telefone: string | null
           titular_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cpf?: string | null
           created_at?: string
@@ -50,6 +52,7 @@ export type Database = {
           graus?: number
           id?: string
           id_responsavel?: string | null
+          matricula?: number
           nome: string
           observacoes?: string | null
           telefone?: string | null
@@ -70,6 +73,7 @@ export type Database = {
           graus?: number
           id?: string
           id_responsavel?: string | null
+          matricula?: number
           nome?: string
           observacoes?: string | null
           telefone?: string | null
@@ -101,6 +105,7 @@ export type Database = {
           observacao: string | null
           origem: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_hora?: string
@@ -140,6 +145,7 @@ export type Database = {
           titular_contrato_id: string | null
           valor_total: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_fim: string
@@ -196,6 +202,7 @@ export type Database = {
           nome: string | null
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -223,6 +230,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["plano_tipo"]
           valor_padrao: number
         }
+        ComputedFields: never
         Insert: {
           cobranca?: Database["public"]["Enums"]["plano_cobranca"]
           created_at?: string
@@ -254,6 +262,7 @@ export type Database = {
           nome: string
           telefone: string | null
         }
+        ComputedFields: never
         Insert: {
           cpf?: string | null
           created_at?: string
@@ -287,6 +296,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["transacao_tipo"]
           valor: number
         }
+        ComputedFields: never
         Insert: {
           categoria: string
           created_at?: string
@@ -341,6 +351,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      buscar_aluno_catraca: {
+        Args: { busca: string }
+        Returns: {
+          id: string
+          matricula: number
+          nome: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
