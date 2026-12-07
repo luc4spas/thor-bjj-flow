@@ -31,6 +31,7 @@ interface AlunoRow extends AlunoEditPayload {
   status_pagamento: "ok" | "atrasado" | "neutro";
   dependentes: string[];
   titularNome: string | null;
+  matricula: number;
 }
 
 function Alunos() {
@@ -54,7 +55,7 @@ function Alunos() {
     queryFn: async (): Promise<AlunoRow[]> => {
       const { data: alunosData, error } = await supabase
         .from("alunos")
-        .select("id,nome,faixa,graus,data_nascimento,telefone,email,cpf,id_responsavel,observacoes,endereco_rua,endereco_numero,endereco_bairro,endereco_cidade,endereco_cep,endereco_uf,titular_id")
+        .select("id,nome,faixa,graus,data_nascimento,telefone,email,cpf,id_responsavel,observacoes,endereco_rua,endereco_numero,endereco_bairro,endereco_cidade,endereco_cep,endereco_uf,titular_id,matricula")
         .order("nome");
       if (error) throw error;
 
@@ -269,7 +270,7 @@ function Alunos() {
         alunoId={facialAluno?.id ?? ""}
         alunoNome={facialAluno?.nome ?? ""}
         alunoCpf={facialAluno?.cpf ?? ""}
-        alunoMatricula={facialAluno?.matricula ?? ""}
+        alunoMatricula={facialAluno?.matricula != null ? String(facialAluno.matricula) : ""}
       />
     </div>
   );
