@@ -66,7 +66,6 @@ function configureAutoStart(enable: boolean) {
   try {
     app.setLoginItemSettings({
       openAtLogin: enable,
-      openAsHidden: true,
       path: process.execPath,
       args: ['--autostart']
     });

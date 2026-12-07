@@ -19,7 +19,7 @@ export const Route = createFileRoute("/app/catraca")({
 
 function CatracaDashboard() {
   const [deviceStatus, setDeviceStatus] = useState<boolean>(false);
-  const [activeTab, setActiveTab] = useState<"monitor" | "cadastro" | "config">("monitor");
+  const [activeTab, setActiveTab] = useState<"monitor" | "cadastro" | "config" | "alunos">("monitor");
   const [searchQuery, setSearchQuery] = useState("");
   const [alunosBusca, setAlunosBusca] = useState<any[]>([]);
 

@@ -22,7 +22,7 @@ app.use((req, res, next) => {
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
-let activeDevice: WebSocket | null = null;
+let activeDevice = null as WebSocket | null;
 let deviceIp: string | null = null;
 
 const configPath = process.env.APP_CONFIG_PATH || path.join(process.cwd(), "config.json");
